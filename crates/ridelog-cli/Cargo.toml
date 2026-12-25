@@ -1,0 +1,11 @@
+[package]
+name = "ridelog-cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ridelog"
+path = "src/main.rs"
+
+[dependencies]
+ridelog-core = { version = "0.1.0", path = "../ridelog-core" }
