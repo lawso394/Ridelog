@@ -1,4 +1,5 @@
 use super::zone::Zone;
+use std::time::Duration;
 
 /// Why a set of five zones was rejected.
 #[derive(Debug, PartialEq, Eq)]
@@ -73,6 +74,14 @@ impl Zones {
 
     pub fn white(&self) -> Zone {
         self.white
+    }
+
+    pub fn total_time(&self) -> Option<Duration> {
+        [self.red, self.yellow, self.green, self.blue, self.white]
+            .iter()
+            .try_fold(Duration::ZERO, |sum, zone| {
+                sum.checked_add(zone.time_in_zone())
+            })
     }
 }
 

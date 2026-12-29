@@ -7,7 +7,7 @@ pub enum SummaryError {
     DurationEmptyOrInvalid,
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Clone)]
 pub struct Summary {
     kcal: u32,
     km: f64,
