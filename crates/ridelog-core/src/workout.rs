@@ -2,10 +2,14 @@ use jiff::Timestamp;
 use uuid::Uuid;
 mod averages;
 mod max_avg;
+mod repository;
 mod summary;
 mod zone;
 mod zones;
+mod in_memory_repository;
 
+
+pub use repository::{RepositoryError, WorkoutRepository};
 pub use averages::Averages;
 pub use max_avg::MaxAvg;
 pub use max_avg::MaxAvgError;

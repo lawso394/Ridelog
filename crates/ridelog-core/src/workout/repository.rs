@@ -1,0 +1,13 @@
+use super::Workout;
+use uuid::Uuid;
+
+#[derive(Debug)]
+pub enum RepositoryError {
+    Storage(String),
+}
+
+pub trait WorkoutRepository {
+    fn save(&mut self, workout: &Workout) -> Result<(), RepositoryError>;
+    fn find(&self, id: Uuid) -> Result<Option<Workout>, RepositoryError>;
+    fn list(&self) -> Result<Vec<Workout>, RepositoryError>;
+}
