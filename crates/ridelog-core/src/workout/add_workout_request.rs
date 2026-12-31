@@ -1,16 +1,16 @@
+mod averages_input;
 mod invalid_input;
+mod max_avg_input;
 mod summary_input;
 mod zone_input;
 mod zones_input;
-mod max_avg_input;
-mod averages_input;
 
-use jiff::Timestamp;
 use crate::workout::Workout;
 use crate::workout::add_workout_request::averages_input::AveragesInput;
 use crate::workout::add_workout_request::invalid_input::InvalidInput;
 use crate::workout::add_workout_request::summary_input::SummaryInput;
 use crate::workout::add_workout_request::zones_input::ZonesInput;
+use jiff::Timestamp;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct AddWorkoutRequest {
@@ -26,13 +26,17 @@ impl AddWorkoutRequest {
         let mut problems = Vec::new();
 
         // Stage 1: convert every part, recording every failure
-        let summary = self.summary.to_summary()
-            .map_err(|e| problems.push(e))
-            .ok();
-        let averages = self.averages.map(|a| a.to_averages()).transpose()
+        let summary = self.summary.to_summary().map_err(|e| problems.push(e)).ok();
+        let averages = self
+            .averages
+            .map(|a| a.to_averages())
+            .transpose()
             .map_err(|mut e| problems.append(&mut e))
             .ok();
-        let zones = self.zones.map(|z| z.to_zones()).transpose()
+        let zones = self
+            .zones
+            .map(|z| z.to_zones())
+            .transpose()
             .map_err(|mut e| problems.append(&mut e))
             .ok();
 
@@ -56,6 +60,10 @@ impl AddWorkoutRequest {
             }
         }
 
-        if problems.is_empty() { Ok(workout) } else { Err(problems) }
+        if problems.is_empty() {
+            Ok(workout)
+        } else {
+            Err(problems)
+        }
     }
 }

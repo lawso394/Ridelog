@@ -1,15 +1,15 @@
 use jiff::Timestamp;
 use uuid::Uuid;
+mod add_workout_error;
+mod add_workout_request;
 mod averages;
 mod in_memory_repository;
 mod max_avg;
 mod repository;
 mod summary;
+mod workout_service;
 mod zone;
 mod zones;
-mod workout_service;
-mod add_workout_request;
-mod add_workout_error;
 
 pub use averages::Averages;
 pub use max_avg::MaxAvg;

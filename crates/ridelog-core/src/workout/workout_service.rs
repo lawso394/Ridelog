@@ -1,10 +1,10 @@
-use uuid::Uuid;
-use crate::workout::add_workout_request::AddWorkoutRequest;
 use super::{Workout, WorkoutRepository};
+use crate::workout::add_workout_request::AddWorkoutRequest;
+use uuid::Uuid;
 
 #[derive(Debug)]
 pub enum WorkoutServiceError {
-    TODO
+    TODO,
 }
 
 pub struct WorkoutService<R: WorkoutRepository> {
