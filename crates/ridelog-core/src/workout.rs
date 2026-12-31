@@ -7,6 +7,9 @@ mod repository;
 mod summary;
 mod zone;
 mod zones;
+mod workout_service;
+mod add_workout_request;
+mod add_workout_error;
 
 pub use averages::Averages;
 pub use max_avg::MaxAvg;
