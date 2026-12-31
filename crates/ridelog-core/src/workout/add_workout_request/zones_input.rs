@@ -49,7 +49,6 @@ impl ZonesInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::MaxAvgError::MaxBelowAvg;
     use crate::workout::{Zone, ZoneError, ZonesError};
     use std::time::Duration;
 
@@ -61,7 +60,7 @@ mod tests {
     }
 
     #[test]
-    fn converts_valid_input_keeping_each_pair_in_its_slot() {
+    fn converts_valid_input_keeping_each_pair_in_its_zone() {
         let input = ZonesInput {
             red: zone(15 * 60 + 38, 35),
             yellow: zone(6 * 60 + 34, 15),
