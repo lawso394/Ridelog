@@ -3,6 +3,7 @@ use jiff::Timestamp;
 use crate::workout::add_workout_request::{AddWorkoutRequest, AveragesInput, MaxAvgInput, SummaryInput, ZoneInput, ZonesInput};
 use crate::workout::averages::Averages;
 use crate::workout::max_avg::MaxAvg;
+use crate::workout::{Summary, Workout};
 use crate::workout::zones::Zones;
 use crate::workout::zone::Zone;
 
@@ -92,4 +93,27 @@ pub(super)fn add_workout_full_request(ftw: Option<u32>) -> AddWorkoutRequest {
         zones: Some(zones_input()),
         ..add_workout_request(ftw)
     }
+}
+
+/// Create a basic valid workout
+pub(super) fn workout(start_time: Timestamp) -> Workout {
+    let summary =
+        Summary::new(575, 21.2, Duration::from_secs(44 * 60 + 50)).expect("valid summary");
+    Workout::new(start_time, Some(220), summary).unwrap()
+}
+
+pub(super) fn zone(minutes: u64, percentage: u32) -> Zone {
+    Zone::new(Duration::from_secs(minutes * 60), percentage).unwrap()
+}
+
+pub(super) fn summary(offset: u64) -> Summary {
+    Summary::new(575, 21.2, Duration::from_secs(44 * 60 + 50 + offset)).expect("valid summary")
+}
+
+pub(super) fn averages() -> Averages {
+    Averages::new(
+        MaxAvg::new(592, 176).unwrap(),
+        MaxAvg::new(134, 75).unwrap(),
+        MaxAvg::new(56, 27).unwrap(),
+    )
 }

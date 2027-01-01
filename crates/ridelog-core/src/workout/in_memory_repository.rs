@@ -37,26 +37,8 @@ impl WorkoutRepository for InMemoryWorkoutRepository {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::{Summary, Zone, Zones};
+    use crate::workout::test_support::{zones, workout};
     use jiff::Timestamp;
-    use std::time::Duration;
-
-    fn workout(start_time: Timestamp) -> Workout {
-        let summary =
-            Summary::new(575, 21.2, Duration::from_secs(44 * 60 + 50)).expect("valid summary");
-        Workout::new(start_time, Some(220), summary).unwrap()
-    }
-
-    fn zones() -> Zones {
-        Zones::new(
-            Zone::new(Duration::from_secs(15 * 60 + 38), 35).unwrap(),
-            Zone::new(Duration::from_secs(6 * 60 + 34), 15).unwrap(),
-            Zone::new(Duration::from_secs(2 * 60 + 32), 6).unwrap(),
-            Zone::new(Duration::from_secs(7 * 60 + 36), 17).unwrap(),
-            Zone::new(Duration::from_secs(12 * 60 + 30), 28).unwrap(),
-        )
-        .expect("Valid Zones")
-    }
 
     #[test]
     fn find_returns_saved_workout() {

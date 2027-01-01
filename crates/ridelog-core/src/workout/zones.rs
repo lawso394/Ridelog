@@ -89,11 +89,8 @@ impl Zones {
 mod tests {
     use super::*;
     use std::time::Duration;
-
-    fn zone(minutes: u64, percentage: u32) -> Zone {
-        Zone::new(Duration::from_secs(minutes * 60), percentage).unwrap()
-    }
-
+    use crate::workout::test_support::zone;
+    
     /// Builds zones from five percentages (red, yellow, green, blue, white).
     fn from_percentages(p: [u32; 5]) -> Result<Zones, ZonesError> {
         Zones::new(
