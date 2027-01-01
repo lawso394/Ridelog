@@ -37,9 +37,9 @@ impl AveragesInput {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::workout::test_support::pair_input;
     use ridelog_core::workout::MaxAvg;
     use ridelog_core::workout::MaxAvgError::{AvgEmpty, MaxBelowAvg};
-    use crate::workout::test_support::pair_input;
 
     #[test]
     fn converts_valid_input_keeping_each_pair_in_its_slot() {

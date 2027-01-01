@@ -5,7 +5,6 @@ mod summary_input;
 mod zone_input;
 mod zones_input;
 
-use ridelog_core::workout::Workout;
 pub use crate::workout::add_workout_request::averages_input::AveragesInput;
 pub use crate::workout::add_workout_request::invalid_input::InvalidInput;
 pub use crate::workout::add_workout_request::max_avg_input::MaxAvgInput;
@@ -13,6 +12,7 @@ pub use crate::workout::add_workout_request::summary_input::SummaryInput;
 pub use crate::workout::add_workout_request::zone_input::ZoneInput;
 pub use crate::workout::add_workout_request::zones_input::ZonesInput;
 use jiff::Timestamp;
+use ridelog_core::workout::Workout;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct AddWorkoutRequest {
@@ -74,9 +74,7 @@ impl AddWorkoutRequest {
 mod tests {
     use super::*;
     use crate::workout::test_support::*;
-    use ridelog_core::workout::{
-        MaxAvgError, SummaryError, WorkoutError, ZoneError
-    };
+    use ridelog_core::workout::{MaxAvgError, SummaryError, WorkoutError, ZoneError};
     use std::time::Duration;
 
     #[test]
@@ -99,7 +97,9 @@ mod tests {
         let new_ftw = Some(250);
 
         // Act
-        let workout = add_workout_request(new_ftw).into_workout(220).expect("valid request");
+        let workout = add_workout_request(new_ftw)
+            .into_workout(220)
+            .expect("valid request");
 
         // Assert
         assert_workout(&workout, new_ftw, None, None);
@@ -125,7 +125,12 @@ mod tests {
             .expect("valid request");
 
         // Assert
-        assert_workout(&workout, Some(default_ftw), Some(expected_averages()), Some(zones()));
+        assert_workout(
+            &workout,
+            Some(default_ftw),
+            Some(expected_averages()),
+            Some(zones()),
+        );
     }
 
     #[test]

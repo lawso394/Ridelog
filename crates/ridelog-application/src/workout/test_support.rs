@@ -1,12 +1,14 @@
-use std::time::Duration;
+use crate::workout::add_workout_request::{
+    AddWorkoutRequest, AveragesInput, MaxAvgInput, SummaryInput, ZoneInput, ZonesInput,
+};
 use jiff::Timestamp;
-use uuid::Uuid;
-use crate::workout::add_workout_request::{AddWorkoutRequest, AveragesInput, MaxAvgInput, SummaryInput, ZoneInput, ZonesInput};
 use ridelog_core::workout::averages::Averages;
 use ridelog_core::workout::max_avg::MaxAvg;
-use ridelog_core::workout::{Summary, Workout};
-use ridelog_core::workout::zones::Zones;
 use ridelog_core::workout::zone::Zone;
+use ridelog_core::workout::zones::Zones;
+use ridelog_core::workout::{Summary, Workout};
+use std::time::Duration;
+use uuid::Uuid;
 
 /// Generate a MaxAvgInput Par
 pub(super) fn pair_input(max: u32, avg: u32) -> MaxAvgInput {
@@ -73,7 +75,8 @@ pub(super) fn zones() -> Zones {
         Zone::new(Duration::from_secs(2 * 60 + 32), 6).unwrap(),
         Zone::new(Duration::from_secs(7 * 60 + 36), 17).unwrap(),
         Zone::new(Duration::from_secs(12 * 60 + 30), 28).unwrap(),
-    ).expect("valid zones")
+    )
+    .expect("valid zones")
 }
 
 /// A valid request with no FTW, no averages and no zones.
@@ -88,7 +91,7 @@ pub(super) fn add_workout_request(ftw: Option<u32>) -> AddWorkoutRequest {
 }
 
 /// A valid request with everything supplied.
-pub(super)fn add_workout_full_request(ftw: Option<u32>) -> AddWorkoutRequest {
+pub(super) fn add_workout_full_request(ftw: Option<u32>) -> AddWorkoutRequest {
     AddWorkoutRequest {
         averages: Some(averages_input()),
         zones: Some(zones_input()),

@@ -49,8 +49,8 @@ impl ZonesInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ridelog_core::workout::{ ZoneError, ZonesError};
     use crate::workout::test_support::{zone_input, zones, zones_input};
+    use ridelog_core::workout::{ZoneError, ZonesError};
 
     #[test]
     fn converts_valid_input_keeping_each_pair_in_its_zone() {

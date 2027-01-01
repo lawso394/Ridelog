@@ -1,10 +1,10 @@
-use std::time::Duration;
-use jiff::Timestamp;
+use crate::workout::Summary;
 use crate::workout::averages::Averages;
 use crate::workout::max_avg::MaxAvg;
-use crate::workout::Summary;
-use crate::workout::zones::Zones;
 use crate::workout::zone::Zone;
+use crate::workout::zones::Zones;
+use jiff::Timestamp;
+use std::time::Duration;
 
 /// Generate a valid Timestamp for testing
 pub(super) fn start_time() -> Timestamp {
@@ -20,7 +20,8 @@ pub(super) fn zones() -> Zones {
         Zone::new(Duration::from_secs(2 * 60 + 32), 6).unwrap(),
         Zone::new(Duration::from_secs(7 * 60 + 36), 17).unwrap(),
         Zone::new(Duration::from_secs(12 * 60 + 30), 28).unwrap(),
-    ).expect("valid zones")
+    )
+    .expect("valid zones")
 }
 
 pub(super) fn zone(minutes: u64, percentage: u32) -> Zone {

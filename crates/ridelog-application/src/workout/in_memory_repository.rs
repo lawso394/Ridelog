@@ -38,7 +38,7 @@ impl WorkoutRepository for InMemoryWorkoutRepository {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::test_support::{zones, workout};
+    use crate::workout::test_support::{workout, zones};
     use jiff::Timestamp;
 
     #[test]

@@ -80,7 +80,9 @@ impl Workout {
         Ok(())
     }
 
-    pub fn id(&self) -> Uuid { self.id }
+    pub fn id(&self) -> Uuid {
+        self.id
+    }
 
     pub fn start_time(&self) -> Timestamp {
         self.start_time
