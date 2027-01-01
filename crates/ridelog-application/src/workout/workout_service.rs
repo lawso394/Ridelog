@@ -1,4 +1,5 @@
-use super::{Workout, WorkoutRepository};
+use super::WorkoutRepository;
+use ridelog_core::workout::Workout;
 use crate::workout::add_workout_request::AddWorkoutRequest;
 use uuid::Uuid;
 

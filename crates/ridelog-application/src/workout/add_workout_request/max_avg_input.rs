@@ -1,4 +1,4 @@
-use crate::workout::{MaxAvg, MaxAvgError};
+use ridelog_core::workout::{MaxAvg, MaxAvgError};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct MaxAvgInput {
@@ -7,7 +7,7 @@ pub struct MaxAvgInput {
 }
 
 impl MaxAvgInput {
-    pub(super) fn to_max_avg(&self) -> Result<MaxAvg, MaxAvgError> {
+    pub fn to_max_avg(&self) -> Result<MaxAvg, MaxAvgError> {
         MaxAvg::new(self.max, self.avg)
     }
 }

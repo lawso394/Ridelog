@@ -1,0 +1,9 @@
+[package]
+name = "ridelog-application"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+uuid = { version = "1.26.1", features = ["v7"] }
+ridelog-core = { path = "../ridelog-core" }
+jiff = "1.1.1"

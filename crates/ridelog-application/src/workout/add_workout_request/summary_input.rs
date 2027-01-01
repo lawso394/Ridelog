@@ -1,5 +1,5 @@
 use super::invalid_input::InvalidInput;
-use crate::workout::Summary;
+use ridelog_core::workout::Summary;
 use std::time::Duration;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -10,7 +10,7 @@ pub struct SummaryInput {
 }
 
 impl SummaryInput {
-    pub(super) fn to_summary(&self) -> Result<Summary, InvalidInput> {
+    pub fn to_summary(&self) -> Result<Summary, InvalidInput> {
         Summary::new(self.kcal, self.km, self.duration).map_err(InvalidInput::Summary)
     }
 }
@@ -18,7 +18,7 @@ impl SummaryInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::SummaryError::{KcalEmpty, KmInvalid};
+    use ridelog_core::workout::SummaryError::{KcalEmpty, KmInvalid};
 
     #[test]
     fn converts_valid_input_preserving_all_values() {

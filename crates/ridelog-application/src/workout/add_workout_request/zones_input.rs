@@ -1,6 +1,6 @@
 use super::invalid_input::InvalidInput;
 use super::zone_input::ZoneInput;
-use crate::workout::Zones;
+use ridelog_core::workout::Zones;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ZonesInput {
@@ -12,7 +12,7 @@ pub struct ZonesInput {
 }
 
 impl ZonesInput {
-    pub(super) fn to_zones(&self) -> Result<Zones, Vec<InvalidInput>> {
+    pub fn to_zones(&self) -> Result<Zones, Vec<InvalidInput>> {
         let red = self.red.to_zone();
         let yellow = self.yellow.to_zone();
         let green = self.green.to_zone();
@@ -49,7 +49,7 @@ impl ZonesInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::{ ZoneError, ZonesError};
+    use ridelog_core::workout::{ ZoneError, ZonesError};
     use crate::workout::test_support::{zone_input, zones, zones_input};
 
     #[test]

@@ -1,4 +1,4 @@
-use crate::workout::{Zone, ZoneError};
+use ridelog_core::workout::{Zone, ZoneError};
 use std::time::Duration;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -8,7 +8,7 @@ pub struct ZoneInput {
 }
 
 impl ZoneInput {
-    pub(super) fn to_zone(&self) -> Result<Zone, ZoneError> {
+    pub fn to_zone(&self) -> Result<Zone, ZoneError> {
         Zone::new(self.time_in_zone, self.percentage)
     }
 }

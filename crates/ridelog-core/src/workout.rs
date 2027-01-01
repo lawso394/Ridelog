@@ -1,15 +1,10 @@
 use jiff::Timestamp;
 use uuid::Uuid;
-mod add_workout_error;
-mod add_workout_request;
-mod averages;
-mod in_memory_repository;
-mod max_avg;
-mod repository;
+pub mod averages;
+pub mod max_avg;
 mod summary;
-mod workout_service;
-mod zone;
-mod zones;
+pub mod zone;
+pub mod zones;
 
 #[cfg(test)]
 mod test_support;
@@ -17,7 +12,6 @@ mod test_support;
 pub use averages::Averages;
 pub use max_avg::MaxAvg;
 pub use max_avg::MaxAvgError;
-pub use repository::{RepositoryError, WorkoutRepository};
 pub use summary::Summary;
 pub use summary::SummaryError;
 pub use zone::Zone;
@@ -86,27 +80,25 @@ impl Workout {
         Ok(())
     }
 
-    fn id(self) -> Uuid {
-        self.id
-    }
+    pub fn id(&self) -> Uuid { self.id }
 
-    fn start_time(self) -> Timestamp {
+    pub fn start_time(&self) -> Timestamp {
         self.start_time
     }
 
-    fn ftw(self) -> Option<u32> {
+    pub fn ftw(&self) -> Option<u32> {
         self.ftw
     }
 
-    fn summary(self) -> Summary {
-        self.summary
+    pub fn summary(&self) -> &Summary {
+        &self.summary
     }
 
-    fn averages(self) -> Option<Averages> {
+    pub fn averages(&self) -> Option<Averages> {
         self.averages
     }
 
-    fn zones(self) -> Option<Zones> {
+    pub fn zones(&self) -> Option<Zones> {
         self.zones
     }
 }

@@ -1,6 +1,6 @@
 use super::invalid_input::InvalidInput;
 use super::max_avg_input::MaxAvgInput;
-use crate::workout::Averages;
+use ridelog_core::workout::Averages;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct AveragesInput {
@@ -10,7 +10,7 @@ pub struct AveragesInput {
 }
 
 impl AveragesInput {
-    pub(super) fn to_averages(&self) -> Result<Averages, Vec<InvalidInput>> {
+    pub fn to_averages(&self) -> Result<Averages, Vec<InvalidInput>> {
         let watts = self.watt.to_max_avg();
         let rpm = self.rpm.to_max_avg();
         let kmh = self.kmh.to_max_avg();
@@ -37,8 +37,8 @@ impl AveragesInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::MaxAvg;
-    use crate::workout::MaxAvgError::{AvgEmpty, MaxBelowAvg};
+    use ridelog_core::workout::MaxAvg;
+    use ridelog_core::workout::MaxAvgError::{AvgEmpty, MaxBelowAvg};
     use crate::workout::test_support::pair_input;
 
     #[test]

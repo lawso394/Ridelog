@@ -5,7 +5,7 @@ mod summary_input;
 mod zone_input;
 mod zones_input;
 
-use crate::workout::Workout;
+use ridelog_core::workout::Workout;
 pub use crate::workout::add_workout_request::averages_input::AveragesInput;
 pub use crate::workout::add_workout_request::invalid_input::InvalidInput;
 pub use crate::workout::add_workout_request::max_avg_input::MaxAvgInput;
@@ -24,7 +24,7 @@ pub struct AddWorkoutRequest {
 }
 
 impl AddWorkoutRequest {
-    pub(super) fn into_workout(self, default_ftw: u32) -> Result<Workout, Vec<InvalidInput>> {
+    pub fn into_workout(self, default_ftw: u32) -> Result<Workout, Vec<InvalidInput>> {
         let mut problems = Vec::new();
 
         // Stage 1: convert every part, recording every failure
@@ -74,8 +74,8 @@ impl AddWorkoutRequest {
 mod tests {
     use super::*;
     use crate::workout::test_support::*;
-    use crate::workout::{
-        MaxAvgError, Summary, SummaryError, WorkoutError, ZoneError
+    use ridelog_core::workout::{
+        MaxAvgError, SummaryError, WorkoutError, ZoneError
     };
     use std::time::Duration;
 
@@ -83,8 +83,6 @@ mod tests {
     fn summary_only_request_builds_workout_with_default_ftw() {
         // Arrange
         let default_ftw = 220;
-        let expected_summary =
-            Summary::new(575, 21.2, Duration::from_secs(44 * 60 + 50)).expect("valid summary");
 
         // Act
         let workout = add_workout_request(None)
@@ -92,41 +90,19 @@ mod tests {
             .expect("valid request");
 
         // Assert
-        assert_eq!(
-            workout,
-            Workout {
-                id: workout.id,
-                start_time: start_time(),
-                ftw: Some(default_ftw),
-                summary: expected_summary,
-                averages: None,
-                zones: None,
-            }
-        );
+        assert_workout(&workout, Some(default_ftw), None, None);
     }
 
     #[test]
     fn given_ftw_overrides_default() {
         // Arrange
         let new_ftw = Some(250);
-        let expected_summary =
-            Summary::new(575, 21.2, Duration::from_secs(44 * 60 + 50)).expect("valid summary");
 
         // Act
         let workout = add_workout_request(new_ftw).into_workout(220).expect("valid request");
 
         // Assert
-        assert_eq!(
-            workout,
-            Workout {
-                id: workout.id,
-                start_time: start_time(),
-                ftw: new_ftw,
-                summary: expected_summary,
-                averages: None,
-                zones: None,
-            }
-        );
+        assert_workout(&workout, new_ftw, None, None);
     }
 
     #[test]
@@ -149,18 +125,7 @@ mod tests {
             .expect("valid request");
 
         // Assert
-        assert_eq!(
-            workout,
-            Workout {
-                id: workout.id,
-                start_time: start_time(),
-                ftw: Some(default_ftw),
-                summary: Summary::new(575, 21.2, Duration::from_secs(44 * 60 + 50))
-                    .expect("valid summary"),
-                averages: Some(expected_averages()),
-                zones: Some(zones()),
-            }
-        );
+        assert_workout(&workout, Some(default_ftw), Some(expected_averages()), Some(zones()));
     }
 
     #[test]

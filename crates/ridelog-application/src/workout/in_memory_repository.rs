@@ -1,4 +1,5 @@
-use super::{RepositoryError, Workout, WorkoutRepository};
+use super::{RepositoryError, WorkoutRepository};
+use ridelog_core::workout::Workout;
 use std::collections::HashMap;
 use uuid::Uuid;
 
@@ -16,7 +17,7 @@ impl InMemoryWorkoutRepository {
 impl WorkoutRepository for InMemoryWorkoutRepository {
     /// Save or replace a new workout
     fn save(&mut self, workout: &Workout) -> Result<(), RepositoryError> {
-        self.workouts.insert(workout.id, workout.clone());
+        self.workouts.insert(workout.id(), workout.clone());
         Ok(())
     }
 
@@ -29,7 +30,7 @@ impl WorkoutRepository for InMemoryWorkoutRepository {
     /// (with a tiebreaker) so the order never depends on the map.
     fn list(&self) -> Result<Vec<Workout>, RepositoryError> {
         let mut values: Vec<Workout> = self.workouts.values().cloned().collect();
-        values.sort_by_key(|w| (w.start_time, w.id));
+        values.sort_by_key(|w| (w.start_time(), w.id()));
         Ok(values)
     }
 }
@@ -49,7 +50,7 @@ mod tests {
 
         // Act
         let _ = repo.save(&workout);
-        let saved_workout = repo.find(workout.id).expect("workout not found");
+        let saved_workout = repo.find(workout.id()).expect("workout not found");
 
         assert_eq!(Some(workout), saved_workout);
     }
@@ -70,16 +71,16 @@ mod tests {
         let mut workout = workout(timestamp);
 
         let _ = repo.save(&workout);
-        let saved_repo = repo.find(workout.id).expect("storage not found").unwrap();
-        assert_eq!(saved_repo.zones, None);
+        let saved_repo = repo.find(workout.id()).expect("storage not found").unwrap();
+        assert_eq!(saved_repo.zones(), None);
 
         // Act
         let _ = workout.add_zones(zones());
         let _ = repo.save(&workout);
 
         // Assert
-        let saved_repo = repo.find(workout.id).expect("storage not found").unwrap();
-        assert_eq!(saved_repo.zones.unwrap(), zones());
+        let saved_repo = repo.find(workout.id()).expect("storage not found").unwrap();
+        assert_eq!(saved_repo.zones().unwrap(), zones());
     }
 
     #[test]
@@ -97,8 +98,8 @@ mod tests {
         // Act
         let workouts = repo.list().expect("storage not found");
         assert_eq!(workouts.len(), 2);
-        assert_eq!(workouts[0].start_time, older_timestamp);
-        assert_eq!(workouts[1].start_time, newer_timestamp);
+        assert_eq!(workouts[0].start_time(), older_timestamp);
+        assert_eq!(workouts[1].start_time(), newer_timestamp);
     }
 
     #[test]
@@ -111,7 +112,7 @@ mod tests {
 
         // Act - change repo
         workout.add_zones(zones()).expect("storage failed to add");
-        let saved_workout = repo.find(workout.id).expect("storage not found").unwrap();
+        let saved_workout = repo.find(workout.id()).expect("storage not found").unwrap();
 
         // Assert
         assert_ne!(saved_workout, workout);

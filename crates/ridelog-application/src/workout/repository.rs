@@ -1,4 +1,4 @@
-use super::Workout;
+use ridelog_core::Workout;
 use uuid::Uuid;
 
 #[derive(Debug)]

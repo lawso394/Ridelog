@@ -1,4 +1,4 @@
-use crate::workout::{MaxAvgError, SummaryError, WorkoutError, ZoneError, ZonesError};
+use ridelog_core::workout::{MaxAvgError, SummaryError, WorkoutError, ZoneError, ZonesError};
 
 #[derive(Debug, PartialEq)]
 pub enum InvalidInput {

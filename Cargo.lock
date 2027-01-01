@@ -171,6 +171,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
+name = "ridelog-application"
+version = "0.1.0"
+dependencies = [
+ "jiff",
+ "ridelog-core",
+ "uuid",
+]
+
+[[package]]
 name = "ridelog-cli"
 version = "0.1.0"
 dependencies = [
