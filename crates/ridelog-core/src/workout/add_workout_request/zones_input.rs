@@ -49,45 +49,26 @@ impl ZonesInput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workout::{Zone, ZoneError, ZonesError};
-    use std::time::Duration;
-
-    fn zone(secs: u64, percentage: u32) -> ZoneInput {
-        ZoneInput {
-            time_in_zone: Duration::from_secs(secs),
-            percentage,
-        }
-    }
+    use crate::workout::{ ZoneError, ZonesError};
+    use crate::workout::test_support::{zone_input, zones, zones_input};
 
     #[test]
     fn converts_valid_input_keeping_each_pair_in_its_zone() {
-        let input = ZonesInput {
-            red: zone(15 * 60 + 38, 35),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 28),
-        };
+        let input = zones_input();
 
-        let expected = Zones::new(
-            Zone::new(Duration::from_secs(15 * 60 + 38), 35).unwrap(),
-            Zone::new(Duration::from_secs(6 * 60 + 34), 15).unwrap(),
-            Zone::new(Duration::from_secs(2 * 60 + 32), 6).unwrap(),
-            Zone::new(Duration::from_secs(7 * 60 + 36), 17).unwrap(),
-            Zone::new(Duration::from_secs(12 * 60 + 30), 28).unwrap(),
-        );
+        let expected = zones();
 
-        assert_eq!(input.to_zones().unwrap(), expected.unwrap());
+        assert_eq!(input.to_zones().unwrap(), expected);
     }
 
     #[test]
     fn invalid_red_returns_error() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 101),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 28),
+            red: zone_input(15 * 60 + 38, 101),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 28),
         };
         let expected = vec![InvalidInput::RedZone(ZoneError::PercentageAboveMaximum)];
 
@@ -99,11 +80,11 @@ mod tests {
     #[test]
     fn invalid_yellow_returns_error() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 35),
-            yellow: zone(6 * 60 + 34, 150),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 28),
+            red: zone_input(15 * 60 + 38, 35),
+            yellow: zone_input(6 * 60 + 34, 150),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 28),
         };
         let expected = vec![InvalidInput::YellowZone(ZoneError::PercentageAboveMaximum)];
 
@@ -115,11 +96,11 @@ mod tests {
     #[test]
     fn invalid_green_returns_error() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 35),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(0, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 28),
+            red: zone_input(15 * 60 + 38, 35),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(0, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 28),
         };
         let expected = vec![InvalidInput::GreenZone(ZoneError::PercentageShouldBeZero)];
 
@@ -131,11 +112,11 @@ mod tests {
     #[test]
     fn invalid_blue_returns_error() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 35),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(0, 17),
-            white: zone(12 * 60 + 30, 28),
+            red: zone_input(15 * 60 + 38, 35),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(0, 17),
+            white: zone_input(12 * 60 + 30, 28),
         };
         let expected = vec![InvalidInput::BlueZone(ZoneError::PercentageShouldBeZero)];
 
@@ -147,11 +128,11 @@ mod tests {
     #[test]
     fn invalid_white_returns_error() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 35),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 280),
+            red: zone_input(15 * 60 + 38, 35),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 280),
         };
         let expected = vec![InvalidInput::WhiteZone(ZoneError::PercentageAboveMaximum)];
 
@@ -163,11 +144,11 @@ mod tests {
     #[test]
     fn two_invalid_zones_return_multiple_errors() {
         let input = ZonesInput {
-            red: zone(0, 35),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 280),
+            red: zone_input(0, 35),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 280),
         };
         let expected = vec![
             InvalidInput::RedZone(ZoneError::PercentageShouldBeZero),
@@ -182,11 +163,11 @@ mod tests {
     #[test]
     fn all_zones_invalid_return_multiple_errors() {
         let input = ZonesInput {
-            red: zone(0, 35),
-            yellow: zone(6 * 60 + 34, 150),
-            green: zone(0, 6),
-            blue: zone(0, 17),
-            white: zone(12 * 60 + 30, 280),
+            red: zone_input(0, 35),
+            yellow: zone_input(6 * 60 + 34, 150),
+            green: zone_input(0, 6),
+            blue: zone_input(0, 17),
+            white: zone_input(12 * 60 + 30, 280),
         };
 
         let expected = vec![
@@ -205,11 +186,11 @@ mod tests {
     #[test]
     fn zones_do_not_add_to_100_returns_correct_error_wrapper() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 38),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 28),
+            red: zone_input(15 * 60 + 38, 38),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 28),
         };
 
         let expected = vec![InvalidInput::Zones(ZonesError::PercentageDoesNotCombine)];
@@ -222,11 +203,11 @@ mod tests {
     #[test]
     fn bad_zone_and_invalid_addition_only_returns_colour_error() {
         let input = ZonesInput {
-            red: zone(15 * 60 + 38, 350),
-            yellow: zone(6 * 60 + 34, 15),
-            green: zone(2 * 60 + 32, 6),
-            blue: zone(7 * 60 + 36, 17),
-            white: zone(12 * 60 + 30, 28),
+            red: zone_input(15 * 60 + 38, 350),
+            yellow: zone_input(6 * 60 + 34, 15),
+            green: zone_input(2 * 60 + 32, 6),
+            blue: zone_input(7 * 60 + 36, 17),
+            white: zone_input(12 * 60 + 30, 28),
         };
 
         let expected = vec![InvalidInput::RedZone(ZoneError::PercentageAboveMaximum)];

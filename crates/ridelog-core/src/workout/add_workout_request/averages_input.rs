@@ -39,17 +39,14 @@ mod tests {
     use super::*;
     use crate::workout::MaxAvg;
     use crate::workout::MaxAvgError::{AvgEmpty, MaxBelowAvg};
-
-    fn pair(max: u32, avg: u32) -> MaxAvgInput {
-        MaxAvgInput { max, avg }
-    }
+    use crate::workout::test_support::pair_input;
 
     #[test]
     fn converts_valid_input_keeping_each_pair_in_its_slot() {
         let input = AveragesInput {
-            watt: pair(592, 176),
-            rpm: pair(134, 75),
-            kmh: pair(56, 27),
+            watt: pair_input(592, 176),
+            rpm: pair_input(134, 75),
+            kmh: pair_input(56, 27),
         };
 
         let expected = Averages::new(
@@ -64,9 +61,9 @@ mod tests {
     #[test]
     fn invalid_watts_returns_watt_error() {
         let input = AveragesInput {
-            watt: pair(1, 176),
-            rpm: pair(134, 75),
-            kmh: pair(56, 27),
+            watt: pair_input(1, 176),
+            rpm: pair_input(134, 75),
+            kmh: pair_input(56, 27),
         };
         let expected = vec![InvalidInput::Watt(MaxBelowAvg)];
 
@@ -78,9 +75,9 @@ mod tests {
     #[test]
     fn invalid_rpm_returns_rpm_error() {
         let input = AveragesInput {
-            watt: pair(200, 176),
-            rpm: pair(13, 75),
-            kmh: pair(56, 27),
+            watt: pair_input(200, 176),
+            rpm: pair_input(13, 75),
+            kmh: pair_input(56, 27),
         };
         let expected = vec![InvalidInput::Rpm(MaxBelowAvg)];
 
@@ -92,9 +89,9 @@ mod tests {
     #[test]
     fn invalid_kmh_returns_kmh_error() {
         let input = AveragesInput {
-            watt: pair(200, 176),
-            rpm: pair(134, 75),
-            kmh: pair(56, 0),
+            watt: pair_input(200, 176),
+            rpm: pair_input(134, 75),
+            kmh: pair_input(56, 0),
         };
         let expected = vec![InvalidInput::Kmh(AvgEmpty)];
 
@@ -106,9 +103,9 @@ mod tests {
     #[test]
     fn watt_and_kmh_invalid_returns_correct_error_sequence() {
         let input = AveragesInput {
-            watt: pair(100, 176),
-            rpm: pair(134, 75),
-            kmh: pair(56, 0),
+            watt: pair_input(100, 176),
+            rpm: pair_input(134, 75),
+            kmh: pair_input(56, 0),
         };
         let expected = vec![InvalidInput::Watt(MaxBelowAvg), InvalidInput::Kmh(AvgEmpty)];
 
@@ -120,9 +117,9 @@ mod tests {
     #[test]
     fn all_invalid_report_all_errors() {
         let input = AveragesInput {
-            watt: pair(100, 176),
-            rpm: pair(14, 75),
-            kmh: pair(56, 0),
+            watt: pair_input(100, 176),
+            rpm: pair_input(14, 75),
+            kmh: pair_input(56, 0),
         };
         let expected = vec![
             InvalidInput::Watt(MaxBelowAvg),

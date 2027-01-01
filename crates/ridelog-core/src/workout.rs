@@ -11,6 +11,9 @@ mod workout_service;
 mod zone;
 mod zones;
 
+#[cfg(test)]
+mod test_support;
+
 pub use averages::Averages;
 pub use max_avg::MaxAvg;
 pub use max_avg::MaxAvgError;
