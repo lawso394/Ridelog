@@ -16,9 +16,10 @@ impl InMemoryWorkoutRepository {
 
 impl WorkoutRepository for InMemoryWorkoutRepository {
     /// Save or replace a new workout
-    fn save(&mut self, workout: &Workout) -> Result<(), RepositoryError> {
-        self.workouts.insert(workout.id(), workout.clone());
-        Ok(())
+    fn save(&mut self, workout: &Workout) -> Result<Uuid, RepositoryError> {
+        let id = workout.id();
+        self.workouts.insert(id, workout.clone());
+        Ok(id)
     }
 
     /// Look the id up and return a clone, or Ok(None) if it isn't there.
@@ -49,8 +50,8 @@ mod tests {
         let workout = workout(timestamp);
 
         // Act
-        let _ = repo.save(&workout);
-        let saved_workout = repo.find(workout.id()).expect("workout not found");
+        let result = repo.save(&workout).expect("Valid Id");
+        let saved_workout = repo.find(result).expect("workout not found");
 
         assert_eq!(Some(workout), saved_workout);
     }

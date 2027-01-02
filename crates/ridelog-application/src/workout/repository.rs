@@ -7,7 +7,7 @@ pub enum RepositoryError {
 }
 
 pub trait WorkoutRepository {
-    fn save(&mut self, workout: &Workout) -> Result<(), RepositoryError>;
+    fn save(&mut self, workout: &Workout) -> Result<Uuid, RepositoryError>;
     fn find(&self, id: Uuid) -> Result<Option<Workout>, RepositoryError>;
     fn list(&self) -> Result<Vec<Workout>, RepositoryError>;
 }
