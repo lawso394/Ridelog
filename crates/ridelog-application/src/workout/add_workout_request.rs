@@ -49,16 +49,16 @@ impl AddWorkoutRequest {
         // Stage 2: build, then attach what was supplied
         let ftw = Some(self.ftw.unwrap_or(default_ftw));
         let mut workout = Workout::new(self.start_time, ftw, summary)
-            .map_err(|e| vec![InvalidInput::Workout(e)])?;
+            .map_err(|e| vec![InvalidInput::WorkoutError(e)])?;
 
         if let Some(a) = averages {
             if let Err(e) = workout.add_averages(a) {
-                problems.push(InvalidInput::Workout(e));
+                problems.push(InvalidInput::WorkoutError(e));
             }
         }
         if let Some(z) = zones {
             if let Err(e) = workout.add_zones(z) {
-                problems.push(InvalidInput::Workout(e));
+                problems.push(InvalidInput::WorkoutError(e));
             }
         }
 
@@ -110,7 +110,7 @@ mod tests {
         let workout = add_workout_request(None).into_workout(0);
         assert_eq!(
             workout,
-            Err(vec![InvalidInput::Workout(WorkoutError::NoFtwProvided)])
+            Err(vec![InvalidInput::WorkoutError(WorkoutError::NoFtwProvided)])
         );
     }
 
@@ -231,7 +231,7 @@ mod tests {
         // Assert
         assert_eq!(
             result,
-            Err(vec![InvalidInput::Workout(
+            Err(vec![InvalidInput::WorkoutError(
                 WorkoutError::ZonesDurationMismatch
             ),])
         );

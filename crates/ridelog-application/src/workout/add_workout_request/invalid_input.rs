@@ -3,7 +3,7 @@ use ridelog_core::workout::{MaxAvgError, SummaryError, WorkoutError, ZoneError, 
 #[derive(Debug, PartialEq)]
 pub enum InvalidInput {
     Summary(SummaryError),
-    Workout(WorkoutError),
+    WorkoutError(WorkoutError),
     Watt(MaxAvgError),
     Rpm(MaxAvgError),
     Kmh(MaxAvgError),
